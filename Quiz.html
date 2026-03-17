@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🐰 Quiz Mágico da Páscoa - Lucro Extra!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
+        
+        :root {
+            --egg-pink: #ff9ed8;
+            --egg-yellow: #ffe34d;
+            --egg-blue: #9dd6ff;
+            --choco-brown: #4a2c1f;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #fffacd 50%, #e0f7fa 100%);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+       .hero-bg {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-top: -25%;
+       }
+        
+        .floating-egg {
+            position: absolute;
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            animation: floatEgg 5s ease-in-out infinite;
+            z-index: 1;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+        }
+        
+        @keyframes floatEgg {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-35px) rotate(12deg); }
+        }
+        
+        .quiz-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .option-btn {
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .option-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(255, 158, 216, 0.25);
+            border-color: var(--egg-pink) !important;
+        }
+        
+        .progress-bar {
+            transition: width 0.8s ease;
+        }
+        
+        .magic-title {
+            font-family: 'Comic Neue', cursive;
+            text-shadow: 0 0 20px rgba(255, 158, 216, 0.7);
+        }
+        
+        .price-before {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        #questionImage {
+            height: clamp(180px, 45vw, 260px);
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: opacity 0.5s ease;
+            width: 100%;
+        }
+
+        #questionImage.fade {
+            opacity: 0;
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2.5rem; line-height: 1.1; }
+            h2 { font-size: 1.75rem; }
+            .text-3xl { font-size: 1.5rem; }
+            .text-4xl { font-size: 2rem; }
+            .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+            .p-12 { padding: 1.5rem; }
+            .px-16 { padding-left: 2rem; padding-right: 2rem; }
+            .text-2xl { font-size: 1.25rem; }
+        }
+
+
+
+
+        body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(180deg,#fff7e6,#ffe9f2);
+}
+
+.hero{
+padding:40px 20px;
+}
+
+.hero-container{
+/* max-width:1100px; */
+/* margin-top: -20%; */
+display:flex;
+align-items:center;
+justify-content:space-between;
+/* gap:40px; */
+/* flex-wrap:wrap; */
+}
+
+.hero-text{
+flex:1;
+}
+
+.tag{
+background:#fff;
+padding:8px 14px;
+border-radius:30px;
+font-size:13px;
+font-weight:bold;
+color:#ff3f86;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.hero h1{
+font-size:40px;
+color:#333;
+margin-top:20px;
+line-height:1.3;
+}
+
+.hero h1 span{
+color:#ff3f86;
+}
+
+.lucro{
+color:#27ae60;
+font-weight:bold;
+}
+
+.subtexto{
+font-size:18px;
+color:#555;
+margin:20px 0;
+}
+
+.prova{
+font-size:16px;
+margin-bottom:25px;
+color:#444;
+}
+
+.botao-cta{
+display:inline-block;
+background:linear-gradient(45deg,#ff3f86,#ff6aa3);
+color:#fff;
+padding:18px 35px;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+text-decoration:none;
+box-shadow:0 10px 25px rgba(255,80,140,0.4);
+transition:0.3s;
+}
+
+.botao-cta:hover{
+transform:scale(1.05);
+}
+
+.hero-img img{
+width:380px;
+max-width:100%;
+filter:drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+}
+
+@media(max-width:768px){
+
+.hero-container{
+flex-direction:column;
+text-align:center;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+}
+
+
+.depoimentos{
+padding:80px 20px;
+background:#fff;
+text-align:center;
+}
+
+.depoimentos h2{
+font-size:36px;
+color:#5a2a1f;
+margin-bottom:10px;
+text-align: center;
+}
+
+.sub{
+color:#777;
+margin-bottom:50px;
+}
+
+.depoimentos-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:#fff;
+border-radius:15px;
+padding:25px;
+width:350px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.foto{
+width:70px;
+height:70px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+text-align: center;
+ display: flex;
+}
+
+.card h3{
+margin-bottom:10px;
+color:#333;
+}
+
+.texto{
+font-size:15px;
+color:#555;
+margin-bottom:20px;
+}
+
+/* IMAGEM GRANDE */
+.print{
+width:100%;
+height:auto;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+
+.convite-equipe{
+background: linear-gradient(135deg,#ff7a18,#ff3d00);
+padding:60px 20px;
+display:flex;
+justify-content:center;
+}
+
+.convite-box{
+background:#fff;
+max-width:700px;
+padding:40px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.convite-box h2{
+font-size:32px;
+margin-bottom:15px;
+color:#333;
+}
+
+.convite-box p{
+font-size:18px;
+color:#444;
+margin-bottom:15px;
+line-height:1.5;
+}
+
+.convite-box span{
+color:#ff3d00;
+font-weight:bold;
+font-size:20px;
+}
+
+.destaque{
+font-weight:bold;
+color:#000;
+}
+
+.frase-final{
+font-size:20px;
+font-weight:bold;
+color:#ff3d00;
+margin-top:20px;
+}
+
+.botao-entrar{
+display:inline-block;
+margin-top:25px;
+background:#ff3d00;
+color:#fff;
+padding:16px 35px;
+font-size:18px;
+font-weight:bold;
+border-radius:8px;
+text-decoration:none;
+animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+    </style>
+</head>
+<body class="min-h-screen relative">
+       <section class="hero">
+
+<div class="hero-container">
+
+<div class="hero-text">
+
+<span class="tag">🐰 OPORTUNIDADE DA PÁSCOA 2026</span>
+
+<h1>
+Aprenda a Fazer <span>OVOS DE PÁSCOA RECHEADOS</span><br>
+e Lucre até <span class="lucro">R$3.000</span> nessa Páscoa
+</h1>
+
+<p class="subtexto">
+Descubra as receitas mais vendidas de ovos recheados e transforme
+chocolate em dinheiro mesmo começando do zero.
+</p>
+
+<div class="prova">
+⭐ ⭐ ⭐ ⭐ ⭐  
+<span>+3.200 pessoas já começaram a lucrar</span>
+</div>
+
+<a href="https://ggcheckout.com.br/checkout/v2/zyzVAYU3qXvu6opKtv4e" class="botao-cta">
+QUERO APRENDER AGORA 🍫
+</a>
+
+</div>
+
+<div class="hero-img">
+<!-- <img src="ovo-pascoa.png" alt="Ovos de páscoa recheados"> -->
+</div>
+
+</div>
+
+</section>
+
+    <!-- HERO -->
+    <header class="hero-bg px-4">
+        <div class="text-center relative z-10 w-full max-w-md">
+            <div class="bg-white/85 backdrop-blur-lg rounded-3xl px-6 py-4 shadow-xl flex items-center justify-center gap-3 border-4 border-[#ff9ed8] mx-auto mb-6 max-w-[95%]">
+                <span class="text-5xl">🐰</span>
+                <div>
+                    <h1 class="magic-title text-5xl font-bold text-[#ff4d94] leading-none">PÁSCOA</h1>
+                    <p class="text-xl text-[#ff9ed8] -mt-2 font-semibold">MÁGICA</p>
+                </div>
+                <span class="text-5xl">🐰</span>
+            </div>
+
+            <h1 class="font-extrabold text-[#4a2c1f] mb-4">
+                DESCUBRA SEU<br>POTENCIAL DE<br><span class="text-[#ff4d94]">LUCRO</span> NA PÁSCOA
+            </h1>
+
+            <p class="text-[#4a2c1f] mb-8 text-lg">
+                Responda rápido e veja como faturar mais de 3mil com ovos de Páscoa!
+            </p>
+
+            <button onclick="startQuiz()"
+                    class="btn-hero w-full max-w-xs mx-auto bg-[#ff4d94] hover:bg-[#e0357f] text-white font-bold rounded-full shadow-2xl transition-all hover:scale-105 flex items-center justify-center gap-3 py-4 px-8 text-xl">
+                COMEÇAR O QUIZ MÁGICO
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </div>
+
+</section>
+    </header>
+
+    
+
+
+    <!-- QUIZ -->
+    <div id="quizContainer" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex justify-between items-center mb-6 sm:mb-10">
+            <div onclick="goHome()" class="flex items-center gap-2 sm:gap-3 text-[#ff4d94] cursor-pointer hover:scale-105 transition">
+                <i class="fa-solid fa-arrow-left-long text-xl sm:text-2xl"></i>
+                <span class="font-semibold text-base sm:text-lg">Voltar</span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl shadow flex items-center justify-center text-3xl sm:text-4xl">🥚</div>
+                <div class="w-40 sm:w-48 h-3 sm:h-4 bg-white rounded-full overflow-hidden shadow-inner">
+                    <div id="progress" class="h-full bg-gradient-to-r from-[#ff9ed8] to-[#ffe34d] w-0 transition-all duration-700"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="questionCard" class="quiz-card bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+            <img id="questionImage" src="" alt="Ovo de Páscoa" class="w-full mb-6 sm:mb-8">
+
+            <div id="questionNumber" class="inline-block bg-[#ffe34d] text-var(--choco-brown) text-2xl sm:text-3xl font-bold w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6"></div>
+            
+            <h2 id="questionText" class="text-2xl sm:text-3xl md:text-4xl font-bold text-var(--choco-brown) leading-tight mb-6 sm:mb-10"></h2>
+            
+            <div id="options" class="grid grid-cols-1 gap-4 sm:gap-6"></div>
+            
+            <button id="nextBtn" onclick="nextQuestion()" 
+                    class="mt-8 sm:mt-12 w-full py-5 sm:py-6 bg-[#10b981] hover:bg-[#059669] text-white text-xl sm:text-2xl font-bold rounded-2xl shadow-xl flex items-center justify-center gap-3 sm:gap-4 transition-all hidden">
+                CONTINUAR <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="resultScreen" class="hidden min-h-screen bg-gradient-to-b from-[#fff5f8] to-[#f0faff] flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-var(--choco-brown) mb-6 sm:mb-8 magic-title leading-tight">
+                Parabéns! Você tem tudo pra lucrar na Páscoa!
+            </h1>
+
+            <p class="text-lg sm:text-2xl md:text-3xl text-var(--choco-brown) mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed">
+                Você mostrou interesse e curiosidade — perfeito pra transformar ovos em renda extra!
+            </p>
+
+            <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-10 md:p-16 mb-10 sm:mb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12">
+                    <img src="Captura de tela 2026-03-16 203735.png" alt="Ovos luxuosos" class="rounded-xl sm:rounded-2xl shadow-lg w-full h-48 sm:h-64 object-cover">
+                    <img src="Captura de tela 2026-03-16 203932.png" alt="Ovos artesanais" class="rounded-xl sm:rounded-2xl shadow-lg w-full h-48 sm:h-64 object-cover">
+                    <img src="Captura de tela 2026-03-16 204047.png" alt="Coleção premium" class="rounded-xl sm:rounded-2xl shadow-lg w-full h-48 sm:h-64 object-cover">
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#ff4d94] mb-6 sm:mb-10">
+                    Kit Completo Páscoa Lucrativa
+                </h2>
+
+                <p class="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">
+                    De <span class="price-before text-xl sm:text-3xl">R$29,89</span> 
+                    <span class="text-4xl sm:text-5xl text-[#10b981] ml-3 sm:ml-4">por R$19,90</span>
+                </p>
+
+                <div class="bg-gradient-to-r from-[#fff0f5] to-[#e0f7fa] rounded-xl sm:rounded-2xl p-6 sm:p-10 text-left mb-8 sm:mb-10 text-base sm:text-xl">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-var(--choco-brown) mb-4 sm:mb-6 flex items-center gap-3 sm:gap-4">
+                        <span class="text-4xl sm:text-5xl">🎁</span> O que você recebe:
+                    </h3>
+                    <ul class="space-y-3 sm:space-y-4 text-var(--choco-brown)">
+                        <li><i class="fa-solid fa-check text-[#10b981] mr-2 sm:mr-3"></i>15+ Receitas Exclusivas</li>
+                        <li><i class="fa-solid fa-check text-[#10b981] mr-2 sm:mr-3"></i>Vídeos passo a passo</li>
+                        <li><i class="fa-solid fa-check text-[#10b981] mr-2 sm:mr-3"></i>Guia de Temperagem Profissional</li>
+                        <li><i class="fa-solid fa-check text-[#10b981] mr-2 sm:mr-3"></i>Planilha de Cálculo de Lucro Automático</li>
+                        <li><i class="fa-solid fa-check text-[#10b981] mr-2 sm:mr-3"></i>Suporte WhatsApp Exclusivo</li>
+                        <li class="font-bold mt-4 sm:mt-6 text-lg sm:text-2xl text-[#ff4d94]">Bônus:</li>
+                        <li><i class="fa-solid fa-gift text-[#ff4d94] mr-2 sm:mr-3"></i>Modelos de posts e e-mails</li>
+                        <li><i class="fa-solid fa-gift text-[#ff4d94] mr-2 sm:mr-3"></i>Planilha de produção</li>
+                        <li><i class="fa-solid fa-gift text-[#ff4d94] mr-2 sm:mr-3"></i>Comunidade exclusiva</li>
+                    </ul>
+                </div>
+
+                <a href="https://ggcheckout.com.br/checkout/v2/zyzVAYU3qXvu6opKtv4e" 
+                   target="_blank"
+                   class="block w-full bg-[#ff4d94] hover:bg-[#e0357f] text-white text-2xl sm:text-4xl font-bold px-8 sm:px-16 py-6 sm:py-10 rounded-2xl sm:rounded-3xl shadow-2xl transition-all hover:scale-105 mb-6 sm:mb-8 text-center">
+                    QUERO AGORA POR R$19,90
+                </a>
+
+                <p class="text-sm sm:text-lg text-var(--choco-brown) opacity-90">
+                    Entrega imediata • Acesso vitalício • Garantia
+                </p>
+            </div>
+
+            <button onclick="restartQuiz()" 
+                    class="text-[#ff4d94] text-lg sm:text-xl font-medium flex items-center gap-2 sm:gap-3 mx-auto hover:underline">
+                <i class="fa-solid fa-rotate-right"></i> Refazer quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questionImages = [
+            "Captura de tela 2026-03-16 203735.png",
+            "Captura de tela 2026-03-16 203932.png",
+            "Captura de tela 2026-03-16 204047.png",
+            "Captura de tela 2026-03-16 204229.png",
+            "Captura de tela 2026-03-16 204351.png",
+            "Captura de tela 2026-03-16 204649.png",
+            "Captura de tela 2026-03-16 204429.png",
+        ];
+
+        const questions = [
+            { number: 1, text: "Qual seu estilo favorito de ovo para vender?", options: ["Recheados e cremosos", "Casca fina crocante", "Decorados/personalizados", "Sabores inovadores"] },
+            { number: 2, text: "O que mais te atrai na venda de ovos?", options: ["Renda extra rápida", "Trabalhar de casa", "Criar algo bonito", "Aprender algo lucrativo"] },
+            { number: 3, text: "Quanto tempo pode dedicar por dia?", options: ["Poucas horas", "Manhã ou tarde", "Fins de semana", "O que for preciso"] },
+            { number: 4, text: "Qual parte do processo você mais gosta?", options: ["Fazer recheios", "Temperar chocolate", "Embalar bonito", "Fotografar e vender"] },
+            { number: 5, text: "Qual seu objetivo principal?", options: ["R$1.000–3.000 extras", "R$5.000+", "Mini-negócio recorrente", "Só começar"] },
+            { number: 6, text: "O que mais te impede de começar?", options: ["Falta receitas", "Não sei temperar", "Medo de não vender", "Nada — só o passo a passo!"] }
+        ];
+
+        let currentQuestion = 0;
+
+        function startQuiz() {
+            document.querySelector('header').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            currentQuestion = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionNumber').textContent = q.number;
+            document.getElementById('questionText').textContent = q.text;
+
+            const img = document.getElementById('questionImage');
+            img.classList.add('fade');
+            setTimeout(() => {
+                img.src = questionImages[currentQuestion];
+                img.classList.remove('fade');
+            }, 300);
+
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+
+            q.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn w-full text-left px-6 sm:px-8 py-5 sm:py-6 bg-white border-4 border-[#ffe4e1] rounded-xl sm:rounded-2xl text-lg sm:text-xl md:text-2xl font-medium text-var(--choco-brown) hover:border-[#ff9ed8] transition-all`;
+                btn.innerHTML = option;
+                btn.onclick = () => {
+                    document.getElementById('nextBtn').classList.remove('hidden');
+                    optionsDiv.querySelectorAll('button').forEach(b => b.classList.remove('bg-[#fff0f5]', 'border-[#ff9ed8]', 'font-semibold'));
+                    btn.classList.add('bg-[#fff0f5]', 'border-[#ff9ed8]', 'font-semibold');
+                };
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('nextBtn').classList.add('hidden');
+            document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quizContainer').classList.add('hidden');
+                document.getElementById('resultScreen').classList.remove('hidden');
+            }
+        }
+
+        function goHome() {
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.querySelector('header').classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.querySelector('header').classList.remove('hidden');
+        }
+    </script>
+<section class="depoimentos">
+
+<h2>Quem começou já está lucrando nessa Páscoa 🍫</h2>
+<p class="sub">Veja alguns resultados reais de clientes</p>
+
+<div class="depoimentos-container">
+
+<div class="card">
+
+<img src="Captura de tela 2026-03-16 211527.png" class="foto">
+<h3>Ana Paula</h3>
+
+<p class="texto">
+"Comecei sem experiência e já vendi meus primeiros ovos recheados em poucos dias!"
+</p>
+
+<img src="Captura de tela 2026-03-16 211029.png" class="print">
+
+</div>
+
+<div class="card">
+
+<img src="Captura de tela 2026-03-16 212410.png" class="foto">
+<h3>Mariano juliano </h3>
+
+<p class="texto">
+"Segui as receitas e consegui vender para família e vizinhos. Vale muito a pena!"
+</p>
+
+<img src="Captura de tela 2026-03-16 212140.png" class="print">
+
+</div>
+
+<div class="card">
+
+<img src="Captura de tela 2026-03-16 212642.png" class="foto">
+<h3>Juliana Martins</h3>
+
+<p class="texto">
+"Os ovos ficam lindos e vendem muito rápido!"
+</p>
+
+<img src="Captura de tela 2026-03-16 212522.png" class="print">
+
+</div>
+
+</div>
+
+</section>
+<section class="convite-equipe">
+
+<div class="convite-box">
+
+<h2>🚀 Venha Fazer Parte da Nossa Equipe!</h2>
+
+<p class="destaque">
+Centenas de pessoas já começaram do zero e hoje estão faturando online.
+</p>
+
+<p>
+Agora chegou a <strong>sua vez</strong> de conquistar o seu <span>primeiro R$1.000 de lucro</span>.
+Mesmo que você nunca tenha vendido nada antes, aqui você vai aprender
+<strong>o passo a passo simples</strong> para começar.
+</p>
+
+<p class="frase-final">
+🔥 Essa pode ser a oportunidade que faltava para mudar sua realidade!
+</p>
+
+<a href="https://ggcheckout.com.br/checkout/v2/zyzVAYU3qXvu6opKtv4e" class="botao-entrar">QUERO FAZER PARTE AGORA</a>
+
+</div>
+
+</section>
+</body>
+</html>
